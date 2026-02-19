@@ -1,6 +1,6 @@
 -- local helpers = require "spec.helpers"
 
-local PLUGIN_NAME = "myplugin"
+local PLUGIN_NAME = "api-version"
 
 
 
@@ -60,5 +60,14 @@ describe(PLUGIN_NAME .. ": (unit)", function()
     assert.equal("bye-world", header_name)
     assert.equal("this is on the response", header_value)
   end)
+
+  it("provides a default response_header", function()
+  local ok, err = validate({
+    request_header = "My-Request-Header", 
+    response_header = nil, }) 
+  assert.is_nil(err) 
+  assert.is_truthy(ok) 
+  end)
+
 
 end)
